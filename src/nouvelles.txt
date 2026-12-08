@@ -1,0 +1,762 @@
+=== web | Avant de commencer | Le web en cinq minutes
+Avant d'écrire la moindre balise, voyons ce qui se passe quand tu ouvres une page web.
+
+## Du clic à l'écran
+
+- Tu tapes une adresse dans ton **navigateur** (Firefox, Chrome, Safari, Edge).
+- Le navigateur envoie une **requête** sur Internet à un ordinateur qui héberge le site : le **serveur**.
+- Le serveur répond en envoyant des **fichiers** : une page HTML, souvent des fichiers CSS, JavaScript et des images.
+- Le navigateur lit le HTML de haut en bas, télécharge ce qui manque, puis **dessine** la page à l'écran.
+
+Le langage de ces échanges s'appelle **HTTP** (ou HTTPS quand la connexion est chiffrée, avec le petit cadenas).
+
+## Une adresse décortiquée
+
+```
+https://www.example.com/blog/article.html#commentaires
+```
+
+- `https://` : le protocole, la façon de communiquer.
+- `www.example.com` : le nom de domaine, l'adresse du serveur.
+- `/blog/article.html` : le chemin du fichier sur le serveur.
+- `#commentaires` : un fragment, un endroit précis dans la page.
+
+## Trois langages, trois rôles
+
+Imagine une maison. Le **HTML** est la structure : les murs, les pièces, les portes. Le **CSS** est la décoration : la peinture, les meubles, la disposition. Le **JavaScript** est l'électricité : ce qui réagit quand on appuie sur un interrupteur. Une page peut exister avec du HTML seul ; jamais sans HTML.
+
+Sur n'importe quel site, appuie sur **Ctrl + U** (Cmd + Option + U sur Mac) : tu vois le code HTML que le serveur a envoyé. Tous les sites du monde sont faits de ces mêmes balises que tu vas apprendre.
+
+> L'éditeur à côté est ton laboratoire : ce que tu y tapes s'affiche aussitôt dans l'aperçu, comme le ferait un navigateur.
+--- exercise
+Dans l'éditeur, remplace la phrase de départ par une phrase à toi, puis ajoute une deuxième phrase en copiant la ligne `<p>…</p>` en dessous. Regarde l'aperçu changer pendant que tu tapes.
+--- starter
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Le web</title>
+</head>
+<body>
+  <p>Remplace cette phrase par la tienne.</p>
+</body>
+</html>
+--- solution
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Le web</title>
+</head>
+<body>
+  <p>Je découvre comment fonctionne le web.</p>
+  <p>Demain, j'écris ma propre page.</p>
+</body>
+</html>
+--- quiz
+Quel langage décrit la structure d'une page ?
++ HTML
+* CSS
+* JavaScript
+? Le CSS gère l'apparence et le JavaScript le comportement ; la structure, c'est le HTML.
+--- retenir
+- Le navigateur demande des fichiers au serveur, puis dessine la page.
+- Une adresse contient un protocole, un domaine, un chemin et parfois un fragment.
+- HTML pour la structure, CSS pour l'apparence, JavaScript pour le comportement.
+- Ctrl + U affiche le code source de n'importe quelle page.
+
+=== outils | Avant de commencer | Tes outils de travail
+Pour créer des sites sur ton ordinateur, il te faut seulement deux logiciels gratuits.
+
+- Un **éditeur de code** : **Visual Studio Code** est le plus utilisé. Il colore le code, complète les balises et propose des extensions comme *Live Server* (aperçu automatique) et *Prettier* (mise en forme).
+- Un **navigateur** récent : Firefox ou Chrome. Leurs **outils de développement** s'ouvrent avec **F12**.
+
+N'utilise pas Word ou un traitement de texte : ils ajoutent une mise en forme invisible qui casse le code.
+
+## Organiser un projet
+
+Un site est un **dossier** qui contient des fichiers :
+
+```
+mon-site/
+├── index.html
+├── a-propos.html
+├── css/
+│   └── style.css
+└── images/
+    └── logo.png
+```
+
+- La page d'accueil s'appelle toujours `index.html` : c'est le fichier que les serveurs envoient par défaut.
+- Noms de fichiers en minuscules, sans espaces ni accents, avec des tirets : `a-propos.html`, pas `À Propos.html`.
+- Active l'affichage des **extensions** de fichiers dans ton système, pour voir `.html` et éviter les `page.html.txt`.
+
+## Le cycle de travail
+
+- Crée le dossier, puis un fichier `index.html` dedans.
+- Dans VS Code, tape `!` puis Tab : un squelette de page apparaît (c'est l'outil *Emmet*).
+- Écris, enregistre (**Ctrl + S**), puis ouvre le fichier dans le navigateur par un double-clic.
+- À chaque modification : enregistre, puis actualise le navigateur (**F5**).
+
+> Le même raccourci existe ici : dans l'éditeur, `!` puis Tab génère une page complète. Et `p`, `ul`, `img` ou `table` suivis de Tab créent la balise.
+--- exercise
+Efface tout le contenu de l'éditeur, tape `!` puis appuie sur Tab. Donne ensuite un titre à l'onglet dans `<title>` et écris un `<h1>` dans le `<body>`.
+--- starter
+<!-- Efface ces lignes, tape ! puis appuie sur Tab -->
+--- solution
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon atelier</title>
+</head>
+<body>
+  <h1>Bienvenue dans mon atelier</h1>
+</body>
+</html>
+--- quiz
+Comment doit s'appeler la page d'accueil d'un site ?
+* `accueil.html`
++ `index.html`
+* `Page d'accueil.html`
+? Les serveurs envoient `index.html` quand l'adresse ne précise pas de fichier.
+--- retenir
+- Un éditeur de code (VS Code) et un navigateur suffisent.
+- Un site est un dossier ; la page d'accueil est `index.html`.
+- Noms de fichiers : minuscules, sans espaces ni accents.
+- Cycle : écrire, enregistrer, actualiser.
+
+=== premiere-balise | Avant de commencer | Ta toute première balise
+Regarde l'éditeur : trois lignes de texte, sans aucune balise. Dans l'aperçu, elles s'affichent **sur une seule ligne**. Le navigateur ne tient pas compte de tes retours à la ligne : il attend qu'on lui dise ce qu'est chaque morceau de texte.
+
+C'est le rôle des **balises**. Pour dire « ceci est un paragraphe », on entoure le texte :
+
+```
+<p>J'habite à Bordeaux.</p>
+```
+
+- `<p>` est la **balise ouvrante** : un mot entre chevrons `<` et `>`.
+- `</p>` est la **balise fermante** : le même mot, précédé d'une barre oblique `/`.
+- Le texte entre les deux est le **contenu**.
+
+Pour un grand titre, on utilise `<h1>` (*heading 1*) :
+
+```
+<h1>Bonjour, je m'appelle Nora</h1>
+<p>J'habite à Bordeaux.</p>
+<p>J'aime le dessin et l'escalade.</p>
+```
+
+## Les erreurs de débutant
+
+- Oublier la barre oblique : `<p>texte<p>` ouvre un deuxième paragraphe au lieu de fermer le premier.
+- Oublier un chevron : `<p texte</p>` n'est plus une balise.
+- Mal orthographier : `<pp>` n'existe pas, le navigateur l'ignore.
+
+> Astuce de l'éditeur : quand tu tapes `<p>`, la balise fermante `</p>` s'ajoute toute seule après le curseur.
+--- exercise
+Mets la première ligne dans un `<h1>` et chacune des deux autres dans un `<p>`. Quand il ne reste plus de texte hors des balises, l'exercice est réussi.
+--- starter
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Première balise</title>
+</head>
+<body>
+  Bonjour, je m'appelle Nora
+  J'habite à Bordeaux.
+  J'aime le dessin et l'escalade.
+</body>
+</html>
+--- solution
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Première balise</title>
+</head>
+<body>
+  <h1>Bonjour, je m'appelle Nora</h1>
+  <p>J'habite à Bordeaux.</p>
+  <p>J'aime le dessin et l'escalade.</p>
+</body>
+</html>
+--- quiz
+Laquelle est une balise fermante ?
+* `<p>`
++ `</p>`
+* `<p/>`
+? La barre oblique placée juste après le chevron ouvrant indique la fermeture.
+--- retenir
+- Sans balise, le texte est affiché à la suite, sur une ligne.
+- Une balise ouvrante `<p>`, un contenu, une balise fermante `</p>`.
+- `<h1>` pour le titre principal, `<p>` pour un paragraphe.
+
+=== arbre | Les bases | L'arbre des éléments
+Les éléments d'une page s'emboîtent les uns dans les autres. Cette organisation forme un **arbre**, que le navigateur appelle le **DOM** (*Document Object Model*) :
+
+```
+html
+├── head
+│   └── title
+└── body
+    ├── h1
+    └── ul
+        ├── li
+        └── li
+```
+
+- Un élément qui en contient un autre est son **parent** ; celui qui est contenu est son **enfant**.
+- Deux éléments qui ont le même parent sont **frères**.
+- `<html>` est la **racine** : tout le reste descend de lui.
+
+## L'indentation montre l'arbre
+
+On décale chaque enfant de deux espaces par rapport à son parent. Le navigateur s'en moque, mais toi tu vois d'un coup d'œil qui contient quoi, et tu repères les balises mal fermées.
+
+```
+<ul>
+  <li>Pain</li>
+  <li>Lait</li>
+</ul>
+```
+
+## Les règles d'emboîtement
+
+- On ferme dans l'ordre inverse de l'ouverture : `<strong><em>…</em></strong>`.
+- Un `<p>` ne peut contenir que du texte et des éléments en ligne : pas de liste, pas de titre, pas de `<div>`. Si tu en mets, le navigateur ferme le paragraphe tout seul juste avant.
+- Les enfants directs d'un `<ul>` ou d'un `<ol>` sont uniquement des `<li>`.
+- Un lien `<a>` ne contient jamais un autre lien.
+
+> Dans un vrai navigateur, F12 puis l'onglet *Inspecteur* (ou *Éléments*) affiche cet arbre, que tu peux déplier.
+--- exercise
+Ce code est mal emboîté. Sors la liste du paragraphe, place le `<li>` perdu dans la liste, remets `<strong>` et `<em>` dans le bon ordre, et indente le tout. Le Vérificateur doit être vide d'erreurs.
+--- starter
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Courses</title>
+</head>
+<body>
+<h1>Liste de courses</h1>
+<p>À acheter <strong><em>aujourd'hui</strong></em> :
+<ul>
+<li>Pain</li>
+<li>Lait</li>
+</ul>
+</p>
+<li>Pommes</li>
+</body>
+</html>
+--- solution
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Courses</title>
+</head>
+<body>
+  <h1>Liste de courses</h1>
+  <p>À acheter <strong><em>aujourd'hui</em></strong> :</p>
+  <ul>
+    <li>Pain</li>
+    <li>Lait</li>
+    <li>Pommes</li>
+  </ul>
+</body>
+</html>
+--- quiz
+Dans `<ul><li>Pain</li></ul>`, quel est le parent de `<li>` ?
++ `<ul>`
+* `<body>` directement
+* Il n'en a pas
+? Le parent est l'élément qui le contient directement.
+--- retenir
+- Les éléments forment un arbre : parents, enfants, frères.
+- On ferme dans l'ordre inverse de l'ouverture.
+- Pas de liste, de titre ou de `<div>` dans un `<p>`.
+- Indenter de 2 espaces par niveau rend l'arbre lisible.
+
+=== espaces-blocs | Les bases | Espaces, blocs et éléments en ligne
+## Les espaces
+
+Le navigateur remplace toute suite d'espaces, de tabulations et de retours à la ligne par **un seul espace**. Tu peux donc aérer ton code librement : cela ne change rien à l'affichage.
+
+Pour aller à la ligne **à l'intérieur** d'un même bloc de texte (une adresse, un poème), on utilise `<br>`. Pour séparer deux sujets, `<hr>` trace une ligne horizontale.
+
+```
+<address>
+  Librairie du Port<br>
+  12 quai des Chartrons<br>
+  33000 Bordeaux
+</address>
+```
+
+> N'empile jamais des `<br><br>` pour créer de l'espace : l'espacement se règle en CSS avec `margin`.
+
+## Bloc ou en ligne
+
+Chaque élément a un comportement par défaut :
+
+- Les éléments **bloc** commencent sur une nouvelle ligne et prennent toute la largeur : `<p>`, `<h1>`, `<ul>`, `<li>`, `<div>`, `<section>`, `<address>`.
+- Les éléments **en ligne** restent dans le fil du texte et ne prennent que la place de leur contenu : `<a>`, `<strong>`, `<em>`, `<span>`, `<img>`, `<code>`.
+
+```
+<p>Un paragraphe avec un <a href="#">lien</a> et du texte <strong>important</strong>.</p>
+<p>Un autre paragraphe, sur sa propre ligne.</p>
+```
+
+Ce comportement vient de la propriété CSS `display` (`block` ou `inline`), que tu pourras changer plus tard.
+--- exercise
+Écris l'adresse de la boulangerie dans un `<address>`, avec un `<br>` entre chaque ligne (au moins deux). Sépare l'adresse des horaires par un `<hr>`. Pas de `<br>` collés l'un à l'autre.
+--- starter
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Boulangerie</title>
+</head>
+<body>
+  <h1>Boulangerie Martin</h1>
+  <p>
+    8 rue des Lilas
+    69003 Lyon
+    04 72 00 00 00
+  </p>
+  <p>Ouvert du mardi au dimanche, de 7 h à 19 h 30.</p>
+</body>
+</html>
+--- solution
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Boulangerie</title>
+</head>
+<body>
+  <h1>Boulangerie Martin</h1>
+  <address>
+    8 rue des Lilas<br>
+    69003 Lyon<br>
+    04 72 00 00 00
+  </address>
+  <hr>
+  <p>Ouvert du mardi au dimanche, de 7 h à 19 h 30.</p>
+</body>
+</html>
+--- quiz
+Comment espacer deux paragraphes ?
+* Avec plusieurs `<br>`
++ Avec la propriété CSS `margin`
+* Avec des espaces dans le code
+? Le HTML décrit le contenu ; l'espacement relève du CSS.
+--- retenir
+- Les espaces et retours à la ligne du code se réduisent à un espace.
+- `<br>` pour un retour à la ligne dans un même bloc, `<hr>` pour changer de sujet.
+- Bloc : nouvelle ligne, pleine largeur. En ligne : dans le fil du texte.
+
+=== chemins | Liens et chemins | Les chemins de fichiers
+Pour relier les pages d'un site et afficher ses images, il faut savoir écrire le **chemin** d'un fichier par rapport à un autre. Prenons ce site :
+
+```
+mon-site/
+├── index.html
+├── contact.html
+├── images/
+│   └── logo.png
+└── blog/
+    ├── article.html
+    └── photos/
+        └── plage.jpg
+```
+
+## Depuis index.html
+
+- `contact.html` : un fichier du **même dossier**.
+- `images/logo.png` : on **descend** dans le dossier `images`.
+- `blog/article.html` : on descend dans `blog`.
+
+## Depuis blog/article.html
+
+- `photos/plage.jpg` : on descend dans `photos`, qui est à côté de l'article.
+- `../index.html` : `..` **remonte** d'un dossier, ici vers `mon-site`.
+- `../images/logo.png` : on remonte, puis on redescend dans `images`.
+- `./photos/plage.jpg` : `./` signifie « le dossier actuel » ; c'est équivalent à `photos/plage.jpg`.
+
+## Trois sortes d'adresses
+
+- **Relative** : `../images/logo.png`, calculée depuis la page actuelle. C'est la plus courante dans un site.
+- **Absolue** : `https://example.com/images/logo.png`, complète, pour un autre site.
+- **Relative à la racine** : `/images/logo.png`, depuis la racine du site. Pratique en ligne, mais elle ne marche pas quand tu ouvres le fichier par un double-clic.
+
+> Sur un serveur, `Logo.png` et `logo.png` sont deux fichiers différents. Écris toujours tout en minuscules et tu éviteras les images cassées.
+--- exercise
+Tu modifies le fichier `blog/article.html` du site ci-dessus. Complète les adresses vides : lien vers l'accueil, logo, photo de la plage, lien vers la page contact. (Les images ne s'afficheront pas ici, seul le chemin compte.)
+--- starter
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Article : une journée à la plage</title>
+</head>
+<body>
+  <a href="">Retour à l'accueil</a>
+  <img src="" alt="Logo du site" width="80" height="80">
+  <h1>Une journée à la plage</h1>
+  <img src="" alt="Sable blanc et mer turquoise" width="320" height="200">
+  <p>Une question ? <a href="">Écris-moi</a>.</p>
+</body>
+</html>
+--- solution
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Article : une journée à la plage</title>
+</head>
+<body>
+  <a href="../index.html">Retour à l'accueil</a>
+  <img src="../images/logo.png" alt="Logo du site" width="80" height="80">
+  <h1>Une journée à la plage</h1>
+  <img src="photos/plage.jpg" alt="Sable blanc et mer turquoise" width="320" height="200">
+  <p>Une question ? <a href="../contact.html">Écris-moi</a>.</p>
+</body>
+</html>
+--- quiz
+Que signifie `..` dans un chemin ?
+* Le dossier actuel
++ Le dossier parent, un niveau au-dessus
+* La racine du site
+? `./` désigne le dossier actuel, `../` le dossier parent, `/` la racine.
+--- retenir
+- Un chemin relatif part de la page actuelle.
+- `dossier/fichier` descend, `../` remonte d'un niveau.
+- Adresse absolue pour un autre site, relative pour le tien.
+- Tout en minuscules, sans espaces.
+
+=== images-responsives | Images et médias | Des images adaptées à chaque écran
+Un téléphone n'a pas besoin d'une photo de 3000 pixels de large. Le HTML permet de proposer plusieurs versions d'une même image ; le navigateur choisit la plus adaptée.
+
+## srcset et sizes
+
+```
+<img src="photo-960.jpg"
+     srcset="photo-480.jpg 480w, photo-960.jpg 960w, photo-1920.jpg 1920w"
+     sizes="(max-width: 600px) 100vw, 50vw"
+     alt="Un phare au coucher du soleil" width="960" height="640">
+```
+
+- `srcset` liste les fichiers avec leur largeur réelle en pixels (`480w`).
+- `sizes` dit quelle largeur l'image occupera : tout l'écran (`100vw`) sur les petits écrans, la moitié ailleurs.
+- `src` reste la version de secours pour les vieux navigateurs.
+- Pour un logo de taille fixe, on peut écrire `srcset="logo.png 1x, logo@2x.png 2x"` pour les écrans haute densité.
+
+## picture : choisir le format ou le cadrage
+
+```
+<picture>
+  <source type="image/avif" srcset="phare.avif">
+  <source type="image/webp" srcset="phare.webp">
+  <source media="(max-width: 600px)" srcset="phare-carre.jpg">
+  <img src="phare.jpg" alt="Un phare au coucher du soleil" width="960" height="640">
+</picture>
+```
+
+- Le navigateur prend la **première** `<source>` qui lui convient : format reconnu (`type`) ou condition d'écran remplie (`media`).
+- La balise `<img>` à la fin est **obligatoire** : c'est elle qui s'affiche et qui porte le `alt`.
+
+> Dans l'atelier, ces fichiers n'existent pas : l'aperçu affichera le texte `alt`. Seule la structure est vérifiée.
+--- exercise
+Écris un `<picture>` avec une `<source type="image/webp">` et une `<img>` munie d'un `alt`. Ajoute ensuite une autre image avec un `srcset` d'au moins deux largeurs (`480w`, `960w`) et un attribut `sizes`.
+--- starter
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Images responsives</title>
+</head>
+<body>
+  <h1>Le phare du Créac'h</h1>
+
+</body>
+</html>
+--- solution
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Images responsives</title>
+</head>
+<body>
+  <h1>Le phare du Créac'h</h1>
+  <picture>
+    <source type="image/webp" srcset="phare.webp">
+    <img src="phare.jpg" alt="Le phare rayé noir et blanc sous un ciel d'orage" width="960" height="640">
+  </picture>
+  <img src="cote-960.jpg"
+       srcset="cote-480.jpg 480w, cote-960.jpg 960w"
+       sizes="(max-width: 600px) 100vw, 50vw"
+       alt="Falaises d'Ouessant" width="960" height="640">
+</body>
+</html>
+--- quiz
+À quoi sert l'attribut `srcset` ?
+* À ajouter une légende
++ À proposer plusieurs versions de l'image selon l'écran
+* À charger l'image plus tard
+? Le navigateur choisit dans la liste la version la mieux adaptée à l'écran.
+--- retenir
+- `srcset` + `sizes` : plusieurs tailles, le navigateur choisit.
+- `<picture>` : plusieurs formats ou cadrages, avec `<source>`.
+- Toujours une `<img>` finale avec `alt`, `width` et `height`.
+
+=== envoi | Formulaires | Envoyer : GET, POST et boutons
+Quand on envoie un formulaire, le navigateur rassemble chaque champ sous la forme `name=valeur`, puis les transmet à l'adresse indiquée dans `action`.
+
+## GET ou POST
+
+```
+<form action="/recherche" method="get">
+  <label for="q">Rechercher</label>
+  <input type="search" id="q" name="q">
+  <button>Chercher</button>
+</form>
+```
+
+- Avec **GET**, les données sont ajoutées à l'adresse : `/recherche?q=chat&page=2`. On peut copier ce lien et le partager. Idéal pour une recherche ou des filtres.
+- Avec **POST**, les données voyagent dans le corps de la requête, invisibles dans l'adresse. À utiliser pour tout ce qui crée ou modifie quelque chose : inscription, connexion, commande, message.
+- Jamais de mot de passe en GET : il apparaîtrait dans l'historique.
+- Pour envoyer des fichiers : `method="post" enctype="multipart/form-data"` et un `<input type="file">`.
+
+## Les boutons
+
+- `<button type="submit">` (le type par défaut dans un formulaire) envoie.
+- `<button type="reset">` remet les champs à leur valeur de départ ; rarement utile.
+- `<button type="button">` ne fait rien tout seul : il sert au JavaScript.
+
+## Les champs cachés
+
+`<input type="hidden" name="langue" value="fr">` envoie une valeur sans l'afficher. Ce n'est pas un secret : elle reste visible dans le code source.
+
+> Dans l'atelier, l'envoi ne part nulle part : la Console affiche la méthode, l'adresse et chaque paire `name = valeur`.
+--- exercise
+Construis un formulaire de recherche en `method="get"` vers `action="/recherche"` : un champ `type="search"` nommé `q` avec son label, un `<select name="tri">`, un champ caché `langue` valant `fr` et un bouton d'envoi. Envoie-le et lis la Console.
+--- starter
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Recherche</title>
+</head>
+<body>
+  <h1>Rechercher une recette</h1>
+
+</body>
+</html>
+--- solution
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Recherche</title>
+</head>
+<body>
+  <h1>Rechercher une recette</h1>
+  <form action="/recherche" method="get">
+    <label for="q">Ingrédient ou plat</label>
+    <input type="search" id="q" name="q">
+    <label for="tri">Trier par</label>
+    <select id="tri" name="tri">
+      <option value="pertinence">Pertinence</option>
+      <option value="duree">Durée</option>
+    </select>
+    <input type="hidden" name="langue" value="fr">
+    <button type="submit">Chercher</button>
+  </form>
+</body>
+</html>
+--- quiz
+Quelle méthode pour un formulaire de connexion ?
+* GET
++ POST
+* Peu importe
+? En GET, le mot de passe s'afficherait dans l'adresse et l'historique.
+--- retenir
+- Les données partent sous la forme `name=valeur` vers `action`.
+- GET pour lire et partager (recherche), POST pour envoyer ou modifier.
+- `type="submit"`, `"reset"` ou `"button"` : choisis toujours le type.
+- Un champ caché n'est pas secret.
+
+=== clavier-aria | Accessibilité | Clavier, focus et ARIA
+Beaucoup de personnes naviguent sans souris : avec la touche Tab, un lecteur d'écran, une commande vocale ou un contacteur.
+
+## Le focus
+
+- **Tab** passe d'un élément interactif au suivant (liens, boutons, champs) dans l'**ordre du code**. Maj + Tab revient en arrière.
+- Les éléments natifs (`<a href>`, `<button>`, `<input>`, `<select>`) sont focalisables d'office.
+- `tabindex="0"` rend focalisable un élément qui ne l'est pas ; `tabindex="-1"` le rend focalisable seulement par script. N'utilise **jamais** de valeur positive : elle casse l'ordre naturel.
+- Ne supprime jamais le contour de focus (`outline: none`) sans le remplacer par un style visible.
+
+## Le lien d'évitement
+
+Placé en tout premier, il permet de sauter le menu et d'aller directement au contenu :
+
+```
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header>…menu…</header>
+  <main id="contenu">…</main>
+</body>
+```
+
+## Les attributs ARIA utiles
+
+```
+<nav>
+  <a href="/" aria-current="page">Accueil</a>
+  <a href="/blog">Blog</a>
+</nav>
+
+<button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<ul id="menu" hidden>…</ul>
+
+<p aria-live="polite">Article ajouté au panier.</p>
+```
+
+- `aria-current="page"` signale la page où l'on se trouve.
+- `aria-expanded` dit si le bloc contrôlé est ouvert ; `aria-controls` donne son `id`. Le JavaScript met `aria-expanded` à jour.
+- `aria-live="polite"` fait lire automatiquement un message qui change, sans couper la parole.
+- `aria-hidden="true"` cache un élément décoratif aux lecteurs d'écran.
+--- exercise
+Ajoute un lien d'évitement `href="#contenu"` comme tout premier élément du `<body>`, donne `id="contenu"` au `<main>`, `aria-current="page"` au lien Accueil, `aria-expanded="false"` et `aria-controls="menu"` au bouton Menu, et `aria-live="polite"` au message.
+--- starter
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Accueil, Les Jardins Partagés</title>
+</head>
+<body>
+  <header>
+    <button type="button">Menu</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/parcelles">Parcelles</a></li>
+        <li><a href="/agenda">Agenda</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Les Jardins Partagés</h1>
+    <p>Prochaine journée plantation samedi matin.</p>
+    <p>Inscription enregistrée.</p>
+  </main>
+</body>
+</html>
+--- solution
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Accueil, Les Jardins Partagés</title>
+</head>
+<body>
+  <a href="#contenu">Aller au contenu</a>
+  <header>
+    <button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="/" aria-current="page">Accueil</a></li>
+        <li><a href="/parcelles">Parcelles</a></li>
+        <li><a href="/agenda">Agenda</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenu">
+    <h1>Les Jardins Partagés</h1>
+    <p>Prochaine journée plantation samedi matin.</p>
+    <p aria-live="polite">Inscription enregistrée.</p>
+  </main>
+</body>
+</html>
+--- quiz
+Que penser de `tabindex="5"` ?
+* C'est la bonne façon d'ordonner le focus
++ C'est à éviter : l'ordre doit suivre le code
+* C'est obligatoire sur les boutons
+? Les valeurs positives créent un ordre artificiel difficile à maintenir.
+--- retenir
+- Tout doit fonctionner au clavier, dans l'ordre du code.
+- Un lien d'évitement vers `#contenu` en tout premier.
+- `aria-current`, `aria-expanded`, `aria-live` complètent le HTML.
+- Jamais de `tabindex` positif ni de focus invisible.
+
+=== mettre-en-ligne | Aller plus loin | Mettre ton site en ligne
+Ton site fonctionne sur ton ordinateur ; publions-le. Un site en HTML, CSS et JavaScript est un site **statique** : il suffit de déposer les fichiers chez un hébergeur.
+
+## Les hébergeurs gratuits
+
+- **Netlify Drop** (app.netlify.com/drop) : tu glisses ton dossier dans la page, tu obtiens une adresse en quelques secondes.
+- **GitHub Pages** : tu déposes tes fichiers dans un dépôt GitHub, puis tu actives Pages dans les réglages. Idéal pour apprendre Git en même temps.
+- **Cloudflare Pages** : même principe, très rapide.
+
+Ils fournissent tous le **HTTPS** automatiquement. Plus tard, tu pourras acheter un **nom de domaine** (environ 10 € par an) et le relier à ton site.
+
+## Avant de publier
+
+- Chaque page a un `<title>` unique et une `description`.
+- Toutes les images ont un `alt`, les liens fonctionnent, aucun chemin n'utilise `C:\` ou des majuscules au hasard.
+- La page est lisible sur téléphone (balise viewport, test en largeur 375 px).
+- Le Vérificateur de l'atelier, ou le validateur du W3C, ne signale pas d'erreur.
+
+## La page 404
+
+Quand une adresse n'existe pas, le serveur renvoie l'erreur **404**. La plupart des hébergeurs affichent ta propre page si tu crées un fichier `404.html` à la racine. Elle doit expliquer le problème et ramener vers l'accueil.
+--- exercise
+Crée la page `404.html` de ton site : un titre d'onglet qui contient « 404 », un `<h1>` qui explique le problème, un lien vers l'accueil (`/`) et une `<meta name="robots" content="noindex">` pour qu'elle n'apparaisse pas dans les moteurs de recherche.
+--- starter
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+<body>
+
+</body>
+</html>
+--- solution
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page introuvable (404)</title>
+</head>
+<body>
+  <main>
+    <h1>Cette page n'existe pas</h1>
+    <p>Le lien est peut-être ancien, ou l'adresse contient une faute de frappe.</p>
+    <p><a href="/">Revenir à l'accueil</a></p>
+  </main>
+</body>
+</html>
+--- quiz
+Quel fichier un serveur envoie-t-il quand l'adresse se termine par un dossier ?
+* `home.html`
++ `index.html`
+* `404.html`
+? `index.html` est la page par défaut de chaque dossier.
+--- retenir
+- Un site statique se publie en déposant ses fichiers chez un hébergeur.
+- Netlify Drop, GitHub Pages et Cloudflare Pages sont gratuits.
+- Vérifie titres, alt, liens et affichage mobile avant de publier.
+- Une page `404.html` utile ramène vers l'accueil.
